@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -8,6 +9,9 @@ import {
   Typography,
 } from "@mui/material";
 
+import Link from "next/link";
+
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import DesignServicesIcon from "@mui/icons-material/DesignServices";
 import ArchitectureIcon from "@mui/icons-material/Architecture";
@@ -42,15 +46,55 @@ export default function CompanyProfile() {
           "linear-gradient(135deg, #08111f 0%, #102048 55%, #182d57 100%)",
         color: "#fff",
         py: {
-          xs: 8,
-          md: 12,
+          xs: 4,
+          md: 6,
         },
+        minHeight: "100vh",
       }}
     >
       <Container maxWidth="xl">
-        {/* =====================================================
-            MAIN CONTENT
-        ====================================================== */}
+
+        {/* BACK TO HOME BUTTON */}
+
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "flex-start",
+            mb: {
+              xs: 5,
+              md: 7,
+            },
+          }}
+        >
+          <Button
+            component={Link}
+            href="/"
+            startIcon={<ArrowBackIcon />}
+            variant="outlined"
+            sx={{
+              color: "#fff",
+              borderColor: "rgba(255,255,255,0.3)",
+              borderRadius: 3,
+              px: 2.5,
+              py: 1.2,
+              fontWeight: 700,
+              fontSize: "0.9rem",
+              textTransform: "none",
+              transition: "all 0.3s ease",
+
+              "&:hover": {
+                bgcolor: "#8BC53F",
+                color: "#102048",
+                borderColor: "#8BC53F",
+                transform: "translateX(-4px)",
+              },
+            }}
+          >
+            Back to Home
+          </Button>
+        </Box>
+
+        {/* MAIN CONTENT */}
 
         <Box
           sx={{
@@ -66,9 +110,7 @@ export default function CompanyProfile() {
             alignItems: "center",
           }}
         >
-          {/* =====================================================
-              LEFT SIDE
-          ====================================================== */}
+          {/* LEFT SIDE */}
 
           <Box>
             <Box
@@ -200,9 +242,7 @@ export default function CompanyProfile() {
             </Box>
           </Box>
 
-          {/* =====================================================
-              RIGHT SIDE
-          ====================================================== */}
+          {/* RIGHT SIDE */}
 
           <Paper
             elevation={0}
@@ -265,16 +305,12 @@ export default function CompanyProfile() {
               lifestyle, budget and vision.
             </Typography>
 
-            {/* =================================================
-                SERVICES
-            ================================================== */}
+            {/* SERVICES */}
 
             <Box
               sx={{
                 display: "grid",
-                gridTemplateColumns: {
-                  xs: "1fr 1fr",
-                },
+                gridTemplateColumns: "1fr 1fr",
                 gap: 1.5,
                 mt: 3,
               }}
@@ -290,16 +326,14 @@ export default function CompanyProfile() {
                       "rgba(255,255,255,0.07)",
                     border:
                       "1px solid rgba(255,255,255,0.08)",
-                    transition:
-                      "all 0.25s ease",
+                    transition: "all 0.25s ease",
 
                     "&:hover": {
                       background:
                         "rgba(139,197,63,0.10)",
                       borderColor:
                         "rgba(139,197,63,0.35)",
-                      transform:
-                        "translateY(-3px)",
+                      transform: "translateY(-3px)",
                     },
                   }}
                 >
