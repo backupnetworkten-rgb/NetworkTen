@@ -14,8 +14,6 @@ import {
   IconButton,
   Divider,
   Dialog,
-  Button,
-  Fade,
 } from "@mui/material";
 
 import {
@@ -23,24 +21,42 @@ import {
   ArrowOutward,
   NorthEast,
   Close,
-  PlayCircleOutline,
   CollectionsOutlined,
   ArrowBackIosNew,
   ArrowForwardIos,
 } from "@mui/icons-material";
 
 // =============================================
+// TYPES
+// =============================================
+
+type GalleryItem = {
+  type: "image" | "video";
+  src: string;
+};
+
+type Project = {
+  id: string;
+  title: string;
+  location: string;
+  category: string;
+  image: string;
+  description: string;
+  features: string[];
+  gallery: GalleryItem[];
+};
+
+// =============================================
 // PROJECT DATA
 // =============================================
 
-const projects = [
+const projects: Project[] = [
   {
     id: "01",
     title: "Intelligence Bureau",
     location: "Dehradun, Uttarakhand",
     category: "Government Project",
-    image:
-      "/images/interior-design/projects/1.jpeg",
+    image: "/images/interior-design/projects/1.jpeg",
     description:
       "A thoughtfully planned institutional interior project designed around functionality, professional aesthetics and efficient space utilisation. The project highlights a refined conference environment, contemporary materials, carefully balanced lighting and comfortable spaces that support professional interactions.",
     features: [
@@ -76,8 +92,7 @@ const projects = [
     title: "Motibagh",
     location: "Delhi, India",
     category: "Interior Design Project",
-    image:
-      "/images/interior-design/projects/Side.png",
+    image: "/images/interior-design/projects/Side.png",
     description:
       "A contemporary interior design project bringing together elegant finishes, thoughtful space planning and a welcoming professional atmosphere. The design direction combines warm textures, modern furniture, natural elements and carefully balanced lighting to create a refined interior experience.",
     features: [
@@ -116,15 +131,15 @@ const projects = [
 
 export default function OurProjects() {
   const [selectedProject, setSelectedProject] =
-    useState(null);
+    useState<Project | null>(null);
 
   const [selectedImage, setSelectedImage] =
-    useState(null);
+    useState<GalleryItem | null>(null);
 
   const [activeImageIndex, setActiveImageIndex] =
-    useState(0);
+    useState<number>(0);
 
-  const openProject = (project) => {
+  const openProject = (project: Project) => {
     setSelectedProject(project);
   };
 
@@ -133,7 +148,7 @@ export default function OurProjects() {
     setSelectedImage(null);
   };
 
-  const openImage = (image, index) => {
+  const openImage = (image: GalleryItem, index: number) => {
     setSelectedImage(image);
     setActiveImageIndex(index);
   };
@@ -142,12 +157,14 @@ export default function OurProjects() {
     setSelectedImage(null);
   };
 
-  const galleryImages =
+  const galleryImages: GalleryItem[] =
     selectedProject?.gallery.filter(
       (item) => item.type === "image"
     ) || [];
 
   const nextImage = () => {
+    if (galleryImages.length === 0) return;
+
     const next =
       (activeImageIndex + 1) % galleryImages.length;
 
@@ -156,6 +173,8 @@ export default function OurProjects() {
   };
 
   const previousImage = () => {
+    if (galleryImages.length === 0) return;
+
     const previous =
       (activeImageIndex - 1 + galleryImages.length) %
       galleryImages.length;
@@ -180,7 +199,6 @@ export default function OurProjects() {
         }}
       >
         <Container maxWidth="lg">
-
           {/* SECTION HEADER */}
 
           <Box
@@ -200,7 +218,6 @@ export default function OurProjects() {
             }}
           >
             <Box sx={{ maxWidth: 650 }}>
-
               <Box
                 sx={{
                   display: "flex",
