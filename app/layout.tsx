@@ -1,3 +1,4 @@
+
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
@@ -8,11 +9,22 @@ import { AuthProvider } from "@/app/context/AuthContext";
 import SessionGuard from "@/components/SessionGuard";
 
 export const metadata: Metadata = {
-  title: "NetworkTen",
+  title: {
+    default: "NetworkTen",
+    template: "%s | NetworkTen",
+  },
+
   description:
     "NetworkTen - Smart Networking, Surveillance, Automation & Enterprise IT Solutions",
 
   metadataBase: new URL("https://networkten.in"),
+
+  applicationName: "NetworkTen",
+
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export const viewport: Viewport = {
@@ -23,16 +35,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
     <html lang="en">
       <body>
-        <AuthProvider>
-          <AppRouterCacheProvider>
-
+        <AppRouterCacheProvider>
+          <AuthProvider>
             <Script
+              id="elfsight-platform"
               src="https://elfsightcdn.com/platform.js"
               strategy="afterInteractive"
             />
@@ -40,9 +52,8 @@ export default function RootLayout({
             <SessionGuard>
               {children}
             </SessionGuard>
-
-          </AppRouterCacheProvider>
-        </AuthProvider>
+          </AuthProvider>
+        </AppRouterCacheProvider>
       </body>
     </html>
   );
