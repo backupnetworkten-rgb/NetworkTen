@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -6,348 +7,554 @@ import {
   Box,
   Container,
   Typography,
+  Chip,
+  Button,
 } from "@mui/material";
 
 import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
-import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
+import VideocamRoundedIcon from "@mui/icons-material/VideocamRounded";
+import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
+import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
+import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
 
-const videos = [
+type ProjectVideo = {
+  id: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  src: string;
+  poster: string;
+  description: string;
+};
+
+const videos: ProjectVideo[] = [
   {
-    id: "boardroom",
-    title: "Executive Boardroom — 40 Seats",
-    duration: "2:14",
-    // TODO: replace with your own project video
-    src: "https://storage.googleapis.com/coverr-main/mp4/Boardroom.mp4",
-    // TODO: replace with your own poster still
-    poster:
-      "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1600&q=80",
+    id: "conference",
+    title: "Conference Room Project",
+    subtitle: "Smart Conference & AV Integration",
+    category: "CONFERENCE SOLUTIONS",
+
+    // Use your existing MP4 filename.
+    src: "/videos/conference-project.mp4",
+
+    poster: "/videos/conference-project.jpg",
+
+    description:
+      "Explore our modern conference room project featuring professional meeting spaces and integrated audio-visual technology.",
   },
   {
-    id: "huddle",
-    title: "Huddle Room — Video Collaboration",
-    duration: "1:48",
-    // TODO: replace with your own project video
-    src: "https://storage.googleapis.com/coverr-main/mp4/Team-Meeting.mp4",
-    // TODO: replace with your own poster still
-    poster:
-      "https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=1600&q=80",
-  },
-  {
-    id: "training",
-    title: "Training Room — Display Wall",
-    duration: "2:37",
-    // TODO: replace with your own project video
-    src: "https://storage.googleapis.com/coverr-main/mp4/Office-Presentation.mp4",
-    // TODO: replace with your own poster still
-    poster:
-      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=80",
+    id: "iit-roorkee",
+    title: "IIT Roorkee — Project Showcase",
+    subtitle: "Professional AV Installation",
+    category: "INSTITUTIONAL PROJECT",
+
+    // Original uploaded filename.
+    src: "/videos/iit-roorkee.mp4",
+
+    poster: "/videos/iit-roorkee.jpg",
+
+    description:
+      "Discover our IIT Roorkee project showcasing professional video conferencing and collaborative meeting room solutions.",
   },
 ];
 
 export default function ConferenceShowcase() {
-  const [activeId, setActiveId] = useState(videos[0].id);
+  const [activeId, setActiveId] = useState<string>(
+    videos[0].id
+  );
+
+  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+
+  const [videoError, setVideoError] = useState<string | null>(
+    null
+  );
+
   const activeVideo =
-    videos.find((v) => v.id === activeId) ?? videos[0];
+    videos.find((video) => video.id === activeId) ||
+    videos[0];
+
+  // Switch videos without manually calling play or pause.
+  const handleVideoChange = (id: string) => {
+    if (id === activeId) return;
+
+    setIsPlaying(false);
+    setVideoError(null);
+    setActiveId(id);
+  };
+
+  // Handle actual video loading errors.
+  const handleVideoError = (
+    event: React.SyntheticEvent<HTMLVideoElement>
+  ) => {
+    const media = event.currentTarget;
+    const errorCode = media.error?.code;
+
+    if (errorCode === 1) return;
+
+    const messages: Record<number, string> = {
+      2: "The video could not be downloaded. Check the file path or network.",
+      3: "The browser could not decode this video.",
+      4: "The video file was not found or its format is unsupported.",
+    };
+
+    setIsPlaying(false);
+
+    setVideoError(
+      messages[errorCode || 0] ||
+        "Unable to load the selected video."
+    );
+  };
 
   return (
     <Box
+      component="section"
       id="project-video"
       sx={{
         position: "relative",
-        py: { xs: 8, md: 12 },
-        background: "#06142c",
+        width: "100%",
+        m: 0,
+        px: 0,
+        py: { xs: 3, sm: 4, md: 5 },
+        bgcolor: "#06142c",
         overflow: "hidden",
       }}
     >
-      {/* ambient glow */}
+      {/* BACKGROUND GLOW */}
       <Box
         sx={{
           position: "absolute",
           top: -160,
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: 700,
-          height: 400,
+          right: -120,
+          width: 500,
+          height: 500,
+          borderRadius: "50%",
           background:
-            "radial-gradient(circle,rgba(94,230,173,.10),transparent 70%)",
+            "radial-gradient(circle,rgba(94,230,173,.08),transparent 70%)",
           pointerEvents: "none",
         }}
       />
 
-      <Container maxWidth="xl" sx={{ position: "relative" }}>
+      <Container
+        maxWidth="xl"
+        sx={{
+          position: "relative",
+          zIndex: 1,
+          px: { xs: 2, sm: 3, md: 5 },
+        }}
+      >
+        {/* SECTION HEADER */}
         <Box
           sx={{
             display: "flex",
+            flexDirection: {
+              xs: "column",
+              md: "row",
+            },
             justifyContent: "space-between",
-            alignItems: { xs: "flex-start", md: "flex-end" },
-            flexDirection: { xs: "column", md: "row" },
-            gap: 3,
-            mb: 5,
+            alignItems: {
+              xs: "flex-start",
+              md: "flex-end",
+            },
+            gap: { xs: 1.5, md: 3 },
+            mb: { xs: 2, md: 3 },
           }}
         >
           <Box>
             <Box
               sx={{
                 display: "flex",
-                flexDirection: "row",
                 alignItems: "center",
-                gap: 0.75,
-                color: "#5ee6ad",
+                gap: 1,
+                mb: 1,
               }}
             >
               <Box
                 sx={{
-                  width: 6,
-                  height: 6,
+                  width: 7,
+                  height: 7,
                   borderRadius: "50%",
-                  backgroundColor: "#5ee6ad",
-                  boxShadow: "0 0 8px rgba(94,230,173,.8)",
+                  bgcolor: "#5ee6ad",
+                  boxShadow: "0 0 12px #5ee6ad",
                 }}
               />
+
               <Typography
-                component="span"
                 sx={{
+                  color: "#5ee6ad",
                   fontSize: 11,
                   fontWeight: 800,
-                  letterSpacing: ".16em",
-                  color: "inherit",
+                  letterSpacing: "0.16em",
                 }}
               >
-                SEE IT IN ACTION
+                OUR WORK IN ACTION
               </Typography>
             </Box>
 
             <Typography
+              component="h2"
               sx={{
-                mt: 1.5,
                 color: "#fff",
-                fontSize: { xs: 35, md: 52 },
-                lineHeight: 1.05,
+                fontSize: {
+                  xs: "1.8rem",
+                  sm: "2.4rem",
+                  md: "3rem",
+                },
                 fontWeight: 800,
-                letterSpacing: "-.04em",
+                lineHeight: 1.12,
+                letterSpacing: "-0.035em",
+                m: 0,
               }}
             >
-              We don't just design rooms.
-              <br />
-              <Box component="span" sx={{ color: "#62e7b0" }}>
-                We build experiences.
+              Spaces Designed to
+              <Box
+                component="span"
+                sx={{
+                  display: "block",
+                  color: "#5ee6ad",
+                }}
+              >
+                Inspire Collaboration.
               </Box>
             </Typography>
           </Box>
 
           <Typography
             sx={{
-              color: "rgba(255,255,255,.55)",
-              maxWidth: 390,
+              color: "rgba(255,255,255,.6)",
+              maxWidth: 350,
+              fontSize: { xs: 12, md: 13 },
               lineHeight: 1.7,
-              fontSize: 14,
             }}
           >
-            See how our conference room solutions transform ordinary
-            meeting spaces into intelligent collaboration environments.
+            Experience our real project installations,
+            where modern technology meets professional
+            audio-visual integration.
           </Typography>
         </Box>
 
-        {/* VIDEO FRAME */}
+        {/* LANDSCAPE VIDEO PLAYER */}
         <Box
           sx={{
-            position: "relative",
-            borderRadius: { xs: "24px", md: "34px" },
+            width: "100%",
+            maxWidth: 1100,
+            mx: "auto",
             p: "1px",
+            borderRadius: { xs: "12px", md: "20px" },
             background:
-              "linear-gradient(135deg,rgba(94,230,173,.4),rgba(255,255,255,.08) 40%,rgba(94,230,173,.15))",
-            boxShadow: "0 40px 100px rgba(0,0,0,.5)",
+              "linear-gradient(135deg,rgba(94,230,173,.5),rgba(255,255,255,.08),rgba(94,230,173,.2))",
+            boxShadow: "0 20px 50px rgba(0,0,0,.3)",
           }}
         >
           <Box
             sx={{
               position: "relative",
+              width: "100%",
+              aspectRatio: "16 / 9",
               overflow: "hidden",
-              borderRadius: { xs: "23px", md: "33px" },
-              background: "#000",
+              borderRadius: { xs: "11px", md: "19px" },
+              bgcolor: "#000",
             }}
           >
             <Box
               key={activeVideo.id}
               component="video"
+              src={activeVideo.src}
+              poster={activeVideo.poster}
               controls
               playsInline
-              poster={activeVideo.poster}
-              sx={{
-                width: "100%",
-                display: "block",
-                maxHeight: 700,
-                objectFit: "cover",
-                background: "#000",
-              }}
-            >
-              <source src={activeVideo.src} type="video/mp4" />
-            </Box>
-
-            {/* top gradient for badge legibility */}
-            <Box
-              sx={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                right: 0,
-                height: 120,
-                background:
-                  "linear-gradient(180deg,rgba(0,0,0,.55),transparent)",
-                pointerEvents: "none",
-              }}
-            />
-
-            {/* duration badge, top-left */}
-            <Box
-              sx={{
-                position: "absolute",
-                top: { xs: 16, md: 24 },
-                left: { xs: 16, md: 24 },
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 0.75,
-                px: 1.5,
-                py: 0.75,
-                borderRadius: "999px",
-                backgroundColor: "rgba(0,0,0,.45)",
-                backdropFilter: "blur(10px)",
-                border: "1px solid rgba(255,255,255,.15)",
-              }}
-            >
-              <FiberManualRecordRoundedIcon
-                sx={{ fontSize: 9, color: "#ff5f57" }}
-              />
-              <Typography
-                sx={{
-                  color: "#fff",
-                  fontSize: 11,
-                  fontWeight: 700,
-                  letterSpacing: ".04em",
-                }}
-              >
-                PROJECT REEL · {activeVideo.duration}
-              </Typography>
-            </Box>
-
-            {/* central play icon, decorative */}
-            <Box
+              preload="metadata"
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
+              onEnded={() => setIsPlaying(false)}
+              onLoadedData={() => setVideoError(null)}
+              onError={handleVideoError}
               sx={{
                 position: "absolute",
                 inset: 0,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                pointerEvents: "none",
+                display: "block",
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "center",
+                bgcolor: "#000",
               }}
-            >
+            />
+
+            {/* VIDEO CATEGORY BADGE */}
+            {!isPlaying && !videoError && (
               <Box
                 sx={{
-                  width: { xs: 64, md: 84 },
-                  height: { xs: 64, md: 84 },
-                  borderRadius: "50%",
+                  position: "absolute",
+                  top: { xs: 10, md: 16 },
+                  left: { xs: 10, md: 16 },
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "center",
-                  color: "#07152f",
-                  background: "linear-gradient(135deg,#fff,#d9fbec)",
-                  boxShadow: "0 20px 50px rgba(0,0,0,.4)",
+                  gap: 0.8,
+                  px: 1.5,
+                  py: 0.7,
+                  borderRadius: "50px",
+                  bgcolor: "rgba(0,0,0,.65)",
+                  backdropFilter: "blur(10px)",
+                  border: "1px solid rgba(255,255,255,.15)",
+                  pointerEvents: "none",
                 }}
               >
-                <PlayArrowRoundedIcon
-                  sx={{ fontSize: { xs: 30, md: 40 } }}
+                <Box
+                  sx={{
+                    width: 6,
+                    height: 6,
+                    borderRadius: "50%",
+                    bgcolor: "#5ee6ad",
+                  }}
                 />
-              </Box>
-            </Box>
 
-            {/* bottom-left caption chip */}
-            <Box
-              sx={{
-                position: "absolute",
-                left: { xs: 16, md: 24 },
-                bottom: { xs: 16, md: 24 },
-                px: 2,
-                py: 1,
-                borderRadius: "12px",
-                backgroundColor: "rgba(6,20,43,.55)",
-                backdropFilter: "blur(10px)",
-                border: "1px solid rgba(255,255,255,.12)",
-              }}
-            >
-              <Typography
+                <Typography
+                  sx={{
+                    color: "#fff",
+                    fontSize: { xs: 9, md: 10 },
+                    fontWeight: 800,
+                    letterSpacing: ".08em",
+                  }}
+                >
+                  {activeVideo.category}
+                </Typography>
+              </Box>
+            )}
+
+            {/* VIDEO ERROR MESSAGE */}
+            {videoError && (
+              <Box
                 sx={{
-                  color: "#8df2c4",
-                  fontSize: 10.5,
-                  fontWeight: 800,
-                  letterSpacing: ".1em",
+                  position: "absolute",
+                  inset: 0,
+                  zIndex: 3,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  textAlign: "center",
+                  bgcolor: "#06142c",
+                  px: 3,
+                  gap: 1.5,
                 }}
               >
-                FEATURED INSTALL
-              </Typography>
-              <Typography
-                sx={{
-                  color: "#fff",
-                  fontSize: 14,
-                  fontWeight: 700,
-                  mt: 0.25,
-                }}
-              >
-                {activeVideo.title}
-              </Typography>
-            </Box>
+                <VideocamRoundedIcon
+                  sx={{
+                    fontSize: { xs: 35, md: 48 },
+                    color: "#5ee6ad",
+                  }}
+                />
+
+                <Typography
+                  sx={{
+                    color: "#fff",
+                    fontWeight: 800,
+                    fontSize: { xs: 15, md: 20 },
+                  }}
+                >
+                  Video Could Not Be Loaded
+                </Typography>
+
+                <Typography
+                  sx={{
+                    color: "rgba(255,255,255,.6)",
+                    fontSize: 12,
+                    maxWidth: 400,
+                    lineHeight: 1.7,
+                  }}
+                >
+                  {videoError}
+                </Typography>
+
+                <Button
+                  component="a"
+                  href={activeVideo.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="outlined"
+                  startIcon={<OpenInNewRoundedIcon />}
+                  sx={{
+                    mt: 1,
+                    color: "#5ee6ad",
+                    borderColor: "rgba(94,230,173,.5)",
+                    textTransform: "none",
+                    borderRadius: "8px",
+                    fontWeight: 700,
+                    "&:hover": {
+                      borderColor: "#5ee6ad",
+                      bgcolor: "rgba(94,230,173,.08)",
+                    },
+                  }}
+                >
+                  Open Video Directly
+                </Button>
+              </Box>
+            )}
           </Box>
         </Box>
 
-        {/* THUMBNAIL SELECTOR ROW */}
+        {/* ACTIVE VIDEO DETAILS */}
         <Box
           sx={{
+            maxWidth: 1100,
+            mx: "auto",
             display: "flex",
-            flexDirection: { xs: "column", sm: "row" },
+            flexDirection: {
+              xs: "column",
+              sm: "row",
+            },
+            alignItems: {
+              xs: "flex-start",
+              sm: "center",
+            },
+            justifyContent: "space-between",
             gap: 2,
-            mt: 3,
+            mt: 2,
+            mb: 2.5,
           }}
         >
-          {videos.map((video) => {
-            const isActive = video.id === activeId;
+          <Box>
+            <Typography
+              sx={{
+                color: "#fff",
+                fontSize: { xs: 17, md: 21 },
+                fontWeight: 800,
+              }}
+            >
+              {activeVideo.title}
+            </Typography>
+
+            <Typography
+              sx={{
+                color: "rgba(255,255,255,.55)",
+                fontSize: 12,
+                lineHeight: 1.7,
+                mt: 0.5,
+                maxWidth: 750,
+              }}
+            >
+              {activeVideo.description}
+            </Typography>
+          </Box>
+
+          <Chip
+            icon={
+              <CheckCircleRoundedIcon
+                sx={{
+                  color: "#5ee6ad !important",
+                  fontSize: 16,
+                }}
+              />
+            }
+            label="PROJECT SHOWCASE"
+            sx={{
+              flexShrink: 0,
+              height: 32,
+              color: "#5ee6ad",
+              fontSize: 10,
+              fontWeight: 800,
+              bgcolor: "rgba(94,230,173,.08)",
+              border: "1px solid rgba(94,230,173,.25)",
+            }}
+          />
+        </Box>
+
+        {/* PROJECT CARDS HEADER */}
+        <Box
+          sx={{
+            maxWidth: 1100,
+            mx: "auto",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            mb: 1.5,
+          }}
+        >
+          <Typography
+            sx={{
+              color: "#fff",
+              fontSize: { xs: 15, md: 18 },
+              fontWeight: 800,
+            }}
+          >
+            Explore Our Installations
+          </Typography>
+
+          <Typography
+            sx={{
+              color: "#5ee6ad",
+              fontSize: 11,
+              fontWeight: 800,
+            }}
+          >
+            02 PROJECTS
+          </Typography>
+        </Box>
+
+        {/* LANDSCAPE PROJECT CARDS */}
+        <Box
+          sx={{
+            maxWidth: 1100,
+            mx: "auto",
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "1fr",
+              sm: "repeat(2, minmax(0, 1fr))",
+            },
+            gap: { xs: 1.5, md: 2.5 },
+          }}
+        >
+          {videos.map((video, index) => {
+            const selected = activeId === video.id;
+
             return (
               <Box
                 key={video.id}
                 component="button"
                 type="button"
-                onClick={() => setActiveId(video.id)}
+                onClick={() => handleVideoChange(video.id)}
+                aria-label={`Select ${video.title}`}
+                aria-pressed={selected}
                 sx={{
-                  position: "relative",
-                  flex: 1,
+                  width: "100%",
                   display: "flex",
                   alignItems: "center",
-                  gap: 1.5,
-                  p: 1.25,
-                  pr: 2,
+                  gap: { xs: 1.3, md: 2 },
+                  p: { xs: 1, md: 1.5 },
                   borderRadius: "14px",
-                  border: isActive
-                    ? "1px solid rgba(94,230,173,.55)"
+                  border: selected
+                    ? "1px solid rgba(94,230,173,.6)"
                     : "1px solid rgba(255,255,255,.1)",
-                  backgroundColor: isActive
+                  background: selected
                     ? "rgba(94,230,173,.09)"
-                    : "rgba(255,255,255,.03)",
+                    : "rgba(255,255,255,.035)",
                   cursor: "pointer",
                   textAlign: "left",
                   transition: "all .25s ease",
                   "&:hover": {
-                    borderColor: "rgba(94,230,173,.4)",
-                    backgroundColor: "rgba(94,230,173,.06)",
+                    borderColor: "#5ee6ad",
+                    bgcolor: "rgba(94,230,173,.08)",
+                    transform: {
+                      xs: "none",
+                      md: "translateY(-3px)",
+                    },
                   },
                 }}
               >
+                {/* LANDSCAPE THUMBNAIL */}
                 <Box
                   sx={{
                     position: "relative",
                     flexShrink: 0,
-                    width: 64,
-                    height: 44,
-                    borderRadius: "8px",
+                    width: {
+                      xs: 115,
+                      sm: 145,
+                      md: 180,
+                    },
+                    aspectRatio: "16 / 9",
                     overflow: "hidden",
+                    borderRadius: "10px",
+                    bgcolor: "#0c2740",
                   }}
                 >
                   <Box
@@ -357,50 +564,166 @@ export default function ConferenceShowcase() {
                     sx={{
                       width: "100%",
                       height: "100%",
-                      objectFit: "cover",
                       display: "block",
+                      objectFit: "cover",
+                      objectPosition: "center",
                     }}
                   />
+
+                  {/* PLAY ICON */}
                   <Box
                     sx={{
                       position: "absolute",
                       inset: 0,
                       display: "flex",
-                      alignItems: "center",
                       justifyContent: "center",
-                      backgroundColor: "rgba(0,0,0,.25)",
+                      alignItems: "center",
+                      bgcolor: "rgba(0,0,0,.25)",
                     }}
                   >
-                    <PlayArrowRoundedIcon
-                      sx={{ fontSize: 18, color: "#fff" }}
-                    />
+                    <Box
+                      sx={{
+                        width: 36,
+                        height: 36,
+                        borderRadius: "50%",
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        bgcolor: selected
+                          ? "#5ee6ad"
+                          : "rgba(255,255,255,.95)",
+                        color: "#06142c",
+                        boxShadow:
+                          "0 5px 15px rgba(0,0,0,.2)",
+                      }}
+                    >
+                      <PlayArrowRoundedIcon
+                        sx={{ fontSize: 24 }}
+                      />
+                    </Box>
                   </Box>
                 </Box>
 
-                <Box sx={{ minWidth: 0 }}>
+                {/* CARD TEXT */}
+                <Box
+                  sx={{
+                    flex: 1,
+                    minWidth: 0,
+                  }}
+                >
                   <Typography
-                    noWrap
                     sx={{
-                      fontSize: 13,
-                      fontWeight: 700,
-                      color: isActive ? "#8df2c4" : "#fff",
+                      fontSize: 10,
+                      fontWeight: 800,
+                      color: "#5ee6ad",
+                      letterSpacing: ".08em",
+                      mb: 0.5,
+                    }}
+                  >
+                    PROJECT 0{index + 1}
+                  </Typography>
+
+                  <Typography
+                    sx={{
+                      color: "#fff",
+                      fontSize: { xs: 12, md: 15 },
+                      fontWeight: 800,
+                      lineHeight: 1.4,
                     }}
                   >
                     {video.title}
                   </Typography>
+
                   <Typography
                     sx={{
-                      fontSize: 11.5,
                       color: "rgba(255,255,255,.5)",
-                      fontWeight: 600,
+                      fontSize: { xs: 10, md: 11 },
+                      mt: 0.4,
                     }}
                   >
-                    {video.duration}
+                    {video.subtitle}
                   </Typography>
+
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 0.4,
+                      mt: 1,
+                      color: "#5ee6ad",
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontSize: 11,
+                        fontWeight: 700,
+                      }}
+                    >
+                      {selected
+                        ? isPlaying
+                          ? "Now Playing"
+                          : "Selected Project"
+                        : "Watch Video"}
+                    </Typography>
+
+                    <ArrowForwardRoundedIcon
+                      sx={{ fontSize: 15 }}
+                    />
+                  </Box>
                 </Box>
               </Box>
             );
           })}
+        </Box>
+
+        {/* FOOTER */}
+        <Box
+          sx={{
+            maxWidth: 1100,
+            mx: "auto",
+            mt: 2.5,
+            pt: 2,
+            borderTop:
+              "1px solid rgba(255,255,255,.08)",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 1.5,
+          }}
+        >
+          <Typography
+            sx={{
+              color: "rgba(255,255,255,.5)",
+              fontSize: 11,
+            }}
+          >
+            © NetworkTen — Technology & Innovation
+          </Typography>
+
+          <Box
+            component="a"
+            href="https://www.networkten.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 0.5,
+              color: "#5ee6ad",
+              fontSize: 12,
+              fontWeight: 700,
+              textDecoration: "none",
+              "&:hover": {
+                color: "#fff",
+              },
+            }}
+          >
+            www.networkten.in
+            <ArrowForwardRoundedIcon
+              sx={{ fontSize: 16 }}
+            />
+          </Box>
         </Box>
       </Container>
     </Box>
