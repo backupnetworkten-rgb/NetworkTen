@@ -10,6 +10,7 @@ import {
   TextField, Popover,
 } from "@mui/material";
 import MenuIcon                      from "@mui/icons-material/Menu";
+import CollectionsRoundedIcon        from "@mui/icons-material/CollectionsRounded";
 import ShoppingCartIcon              from "@mui/icons-material/ShoppingCart";
 import SearchIcon                    from "@mui/icons-material/Search";
 import LoginRoundedIcon              from "@mui/icons-material/LoginRounded";
@@ -91,6 +92,7 @@ const solutions = [
 // About sub-menu items (reused for both desktop dropdown and mobile accordion)
 const aboutItems = [
   { label: "About Us", sub: "Learn more about NetworkTen", path: "/about"   },
+  { label: "Our Project Gallery", sub: "Explore Our Work & Installations", path: "/gallery", featured: true },
   { label: "Blog",     sub: "Latest updates & articles",   path: "/blog"    },
   { label: "Careers",  sub: "Join our growing team",       path: "/careers" },
 ];
@@ -342,7 +344,26 @@ export default function Navbar() {
                 >
                   {aboutItems.map((m) => (
                     <Link key={m.label} href={m.path} style={{ textDecoration: "none", color: "inherit" }}>
-                      <MenuItem onClick={closeAboutMenu} sx={{ borderRadius: "12px", py: 1.5 }}>
+                      <MenuItem
+                        onClick={closeAboutMenu}
+                        sx={{
+                          borderRadius: "12px", py: 1.5, px: 1.5, mb: 0.3,
+                          gap: 1.3, transition: "all 0.25s ease",
+                          ...(m.featured ? {
+                            background: "linear-gradient(110deg, #f0fdf4, #f6fbef)",
+                            border: "1px solid #dcefc8",
+                            "&:hover": { background: "#e7f6d8", transform: "translateX(3px)" },
+                          } : { "&:hover": { background: "#f5f8fc" } }),
+                        }}
+                      >
+                        {m.featured && (
+                          <Box sx={{ width: 38, height: 38, borderRadius: "11px",
+                            display: "flex", alignItems: "center", justifyContent: "center",
+                            background: "linear-gradient(135deg,#16a085,#8BC53F)", flexShrink: 0,
+                            boxShadow: "0 4px 12px rgba(22,160,133,0.18)" }}>
+                            <CollectionsRoundedIcon sx={{ color: "#fff", fontSize: 21 }} />
+                          </Box>
+                        )}
                         <Box>
                           <Typography sx={{ fontWeight: 700, color: "#102048", fontSize: "14px" }}>
                             {m.label}
@@ -351,6 +372,7 @@ export default function Navbar() {
                             {m.sub}
                           </Typography>
                         </Box>
+                        {m.featured && <ArrowForwardRoundedIcon sx={{ ml: "auto", color: "#65a832", fontSize: 18 }} />}
                       </MenuItem>
                     </Link>
                   ))}
@@ -1010,8 +1032,16 @@ export default function Navbar() {
                 {aboutItems.map((item) => (
                   <ListItem key={item.label} disablePadding sx={{ pl: 2 }}>
                     <Link href={item.path} style={{ width: "100%", textDecoration: "none", color: "inherit" }}>
-                      <ListItemButton onClick={() => setOpen(false)} sx={{ borderRadius: "10px", mb: 1 }}>
-                        <ListItemText primary={item.label} />
+                      <ListItemButton onClick={() => setOpen(false)} sx={{
+                        borderRadius: "10px", mb: 1, gap: 1.2,
+                        ...(item.featured ? { background: "linear-gradient(110deg,#f0fdf4,#f6fbef)",
+                          border: "1px solid #dcefc8", "&:hover": { background: "#e7f6d8" } } : {}),
+                      }}>
+                        {item.featured && <CollectionsRoundedIcon sx={{ color: "#69af36", fontSize: 22 }} />}
+                        <ListItemText primary={item.label} secondary={item.featured ? item.sub : undefined}
+                          slotProps={{ primary: { sx: { fontWeight: item.featured ? 800 : 400, fontSize: "14px" } },
+                            secondary: { sx: { fontSize: "11px" } } }} />
+                        {item.featured && <ArrowForwardRoundedIcon sx={{ color: "#69af36", fontSize: 18 }} />}
                       </ListItemButton>
                     </Link>
                   </ListItem>

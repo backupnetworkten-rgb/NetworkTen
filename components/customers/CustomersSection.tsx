@@ -81,11 +81,16 @@ const customers = [
 
   {
     name: "Customer 13",
+    logo: "/customers/prayag-logo.webp",
+  },
+
+  {
+    name: "Customer 14",
     logo: "/customers/yashoda.png",
   },
 
    {
-    name: "Customer 14",
+    name: "Customer 15",
     logo: "/customers/IB.jpeg",
   },
 ];
