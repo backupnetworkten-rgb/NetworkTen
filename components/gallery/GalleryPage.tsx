@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useMemo, useState } from "react";
@@ -118,7 +117,7 @@ export default function GalleryPage() {
                 borderRadius: "7px",
                 color: "#E0E8F2",
                 px: 1.8,
-                py: .7,
+                py: 0.7,
                 textTransform: "none",
                 fontWeight: 700,
                 fontSize: 11,
@@ -264,7 +263,7 @@ export default function GalleryPage() {
                     sx={{
                       fontSize: 10,
                       color: "#B7C5D7",
-                      mt: .4,
+                      mt: 0.4,
                     }}
                   >
                     {item.label}
@@ -310,7 +309,7 @@ export default function GalleryPage() {
                 fontSize: 10,
                 fontWeight: 900,
                 letterSpacing: 2,
-                mb: .6,
+                mb: 0.6,
               }}
             >
               EXPLORE OUR WORK
@@ -336,7 +335,7 @@ export default function GalleryPage() {
             sx={{
               display: "flex",
               alignItems: "center",
-              gap: .8,
+              gap: 0.8,
               color: "#7D8B9E",
             }}
           >
@@ -347,8 +346,10 @@ export default function GalleryPage() {
             />
 
             <Typography
-              fontSize={11}
-              fontWeight={800}
+              sx={{
+                fontSize: 11,
+                fontWeight: 800,
+              }}
             >
               {filtered.length} RESULTS
             </Typography>
@@ -399,9 +400,9 @@ export default function GalleryPage() {
             <Box
               sx={{
                 display: "flex",
-                gap: .8,
+                gap: 0.8,
                 overflowX: "auto",
-                pb: .4,
+                pb: 0.4,
                 scrollbarWidth: "thin",
               }}
             >
@@ -421,7 +422,7 @@ export default function GalleryPage() {
                       flexShrink: 0,
                       whiteSpace: "nowrap",
                       px: 1.8,
-                      py: .85,
+                      py: 0.85,
                       borderRadius: "7px",
                       bgcolor: active
                         ? "#142747"
@@ -543,7 +544,7 @@ export default function GalleryPage() {
 
             <Typography
               sx={{
-                mt: .5,
+                mt: 0.5,
                 fontSize: 12,
                 color: "#8291A3",
               }}
@@ -645,7 +646,7 @@ export default function GalleryPage() {
               sx={{
                 fontSize: 12,
                 color: "#C0CDDE",
-                mt: .7,
+                mt: 0.7,
               }}
             >
               Integrated IT, networking,

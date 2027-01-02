@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Box, Typography } from "@mui/material";
@@ -27,8 +26,8 @@ export default function GalleryCard({
   onOpen,
   index = 0,
 }: Props) {
-  const videos = project.media.filter(m => m.type === "video").length;
-  const images = project.media.filter(m => m.type === "image").length;
+  const videos = project.media.filter((m) => m.type === "video").length;
+  const images = project.media.filter((m) => m.type === "image").length;
 
   return (
     <Box
@@ -116,7 +115,7 @@ export default function GalleryCard({
             bgcolor: "rgba(255,255,255,.96)",
             color: "#142440",
             px: 1.3,
-            py: .65,
+            py: 0.65,
             borderRadius: "6px",
             fontSize: 10,
             fontWeight: 800,
@@ -204,14 +203,14 @@ export default function GalleryCard({
             pointerEvents: "none",
           }}
         >
-          <Box sx={{ display: "flex", alignItems: "center", gap: .5 }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
             <PhotoLibraryOutlinedIcon sx={{ fontSize: 15 }} />
-            <Typography fontSize={11}>{images}</Typography>
+            <Typography sx={{ fontSize: 11 }}>{images}</Typography>
           </Box>
           {videos > 0 && (
-            <Box sx={{ display: "flex", alignItems: "center", gap: .5 }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
               <PlayCircleOutlineRoundedIcon sx={{ fontSize: 16 }} />
-              <Typography fontSize={11}>{videos}</Typography>
+              <Typography sx={{ fontSize: 11 }}>{videos}</Typography>
             </Box>
           )}
         </Box>
@@ -234,7 +233,7 @@ export default function GalleryCard({
               fontSize: 10,
               fontWeight: 800,
               letterSpacing: 1,
-              mb: .5,
+              mb: 0.5,
             }}
           >
             PROJECT {String(index + 1).padStart(2, "0")}
@@ -253,7 +252,7 @@ export default function GalleryCard({
             sx={{
               color: "#8995A5",
               fontSize: 11,
-              mt: .5,
+              mt: 0.5,
               overflow: "hidden",
               textOverflow: "ellipsis",
               whiteSpace: "nowrap",

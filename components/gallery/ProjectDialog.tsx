@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -256,7 +255,7 @@ export default function ProjectDialog({ project, onClose }: Props) {
                     gap: 1.2,
                     overflowX: "auto",
                     pt: 1.5,
-                    pb: .5,
+                    pb: 0.5,
                   }}
                 >
                   {media.map((item, index) => (
@@ -294,7 +293,7 @@ export default function ProjectDialog({ project, onClose }: Props) {
                           width: "100%",
                           height: "100%",
                           objectFit: "cover",
-                          opacity: active === index ? 1 : .65,
+                          opacity: active === index ? 1 : 0.65,
                         }}
                       />
                       {item.type === "video" && (
@@ -318,7 +317,7 @@ export default function ProjectDialog({ project, onClose }: Props) {
                   sx={{
                     fontSize: 10,
                     color: "#8B98A9",
-                    mt: .5,
+                    mt: 0.5,
                   }}
                 >
                   {media.length ? active + 1 : 0} of {media.length} media
@@ -362,14 +361,14 @@ export default function ProjectDialog({ project, onClose }: Props) {
                   <Box
                     sx={{
                       display: "flex",
-                      gap: .5,
+                      gap: 0.5,
                       alignItems: "center",
                       mt: 1.5,
                       color: "#7E8CA0",
                     }}
                   >
                     <LocationOnOutlinedIcon sx={{ fontSize: 16 }} />
-                    <Typography fontSize={12}>
+                    <Typography sx={{ fontSize: 12 }}>
                       {project.location}
                     </Typography>
                   </Box>
@@ -416,7 +415,7 @@ export default function ProjectDialog({ project, onClose }: Props) {
                             bgcolor: "#F1F6EB",
                             color: "#537F27",
                             px: 1.4,
-                            py: .7,
+                            py: 0.7,
                             borderRadius: "6px",
                             fontSize: 11,
                             fontWeight: 700,
