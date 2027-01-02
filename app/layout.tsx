@@ -1,4 +1,3 @@
-
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
@@ -13,14 +12,10 @@ export const metadata: Metadata = {
     default: "NetworkTen",
     template: "%s | NetworkTen",
   },
-
   description:
     "NetworkTen - Smart Networking, Surveillance, Automation & Enterprise IT Solutions",
-
   metadataBase: new URL("https://networkten.in"),
-
   applicationName: "NetworkTen",
-
   robots: {
     index: true,
     follow: true,
@@ -40,8 +35,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
-        <AppRouterCacheProvider>
+      <body className="font-sans antialiased">
+        <AppRouterCacheProvider options={{ key: "mui" }}>
           <AuthProvider>
             <Script
               id="elfsight-platform"
@@ -49,9 +44,7 @@ export default function RootLayout({
               strategy="afterInteractive"
             />
 
-            <SessionGuard>
-              {children}
-            </SessionGuard>
+            <SessionGuard>{children}</SessionGuard>
           </AuthProvider>
         </AppRouterCacheProvider>
       </body>
