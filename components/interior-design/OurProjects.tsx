@@ -119,7 +119,7 @@ const projects: Project[] = [
       },
       {
         type: "video",
-        src: "/videos/interior-design/Motibagh Site.mp4",
+        src: "/videos/interior-design/Delhi.mp4",
       },
     ],
   },

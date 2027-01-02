@@ -1,11 +1,14 @@
 export type ProductCategory =
+  | "access-point"
+  | "audio-video"
   | "networking"
   | "surveillance"
-  | "audio-video"
-  | "digital-signage"
-  | "access-control"
-  | "power-ups"
-  | "smart-solutions";
+
+export type ProductLayout =
+  | "normal"
+  | "wide"
+  | "tall"
+  | "large";
 
 export type GalleryProduct = {
   id: string;
@@ -13,8 +16,11 @@ export type GalleryProduct = {
   category: ProductCategory;
   image: string;
   description: string;
+
   features?: string[];
   images?: string[];
   video?: string;
   badge?: string;
+
+  layout?: ProductLayout;
 };

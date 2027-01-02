@@ -116,29 +116,6 @@ export const galleryProjects: GalleryProject[] = [
     ],
   },
 
-
-  {
-    id: "network-demo",
-    title: "Enterprise Network Infrastructure",
-    category: "networking",
-    description:
-      "Structured cabling, switching and wireless connectivity designed for reliable operations.",
-    cover: "/gallery/networking/network-1.jpg",
-    featured: true,
-    services: ["Structured cabling", "Wi-Fi"],
-    media: [
-      {
-        type: "image",
-        src: "/gallery/networking/network-1.jpg",
-      },
-      {
-        type: "video",
-        src: "/gallery/networking/network-demo.mp4",
-        poster: "/gallery/networking/network-1.jpg",
-      },
-    ],
-  },
-
   {
     id: "security-demo",
     title: "ANPR Camera Installation - Delhi Police",
@@ -158,28 +135,8 @@ export const galleryProjects: GalleryProject[] = [
       },
       {
         type: "video",
-        src: "/gallery/surveillance/ANPR Camera.mp4",
+        src: "/gallery/surveillance/Delhi police.mp4",
         poster: "/gallery/surveillance/2.jpg",
-      },
-    ],
-  },
-  {
-    id: "signage-demo",
-    title: "Immersive Digital Display",
-    category: "digital-signage",
-    description:
-      "High-impact commercial display solutions for communication and visual experiences.",
-    cover: "/gallery/digital-signage/signage-1.jpg",
-    services: ["LED displays", "Digital signage"],
-    media: [
-      {
-        type: "image",
-        src: "/gallery/digital-signage/signage-1.jpg",
-      },
-      {
-        type: "video",
-        src: "/gallery/digital-signage/signage-demo.mp4",
-        poster: "/gallery/digital-signage/signage-1.jpg",
       },
     ],
   },

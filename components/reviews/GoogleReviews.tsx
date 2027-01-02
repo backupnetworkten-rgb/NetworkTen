@@ -140,7 +140,7 @@ export default function GoogleReviews() {
                 ml: 1,
               }}
             >
-              Businesses
+              Customers
             </Box>
           </Typography>
 
